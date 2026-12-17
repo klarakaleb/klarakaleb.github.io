@@ -95,6 +95,15 @@
   .tag{font-size:13.5px;color:var(--tx);background:var(--surface);border:1px solid var(--bd);border-radius:8px;padding:6px 11px}
   .tag b{color:var(--teal-d)}
 
+  #publications summary{cursor:pointer;list-style:none}
+  #publications summary::-webkit-details-marker{display:none}
+  #publications h2{display:flex;align-items:center;gap:12px;min-height:40px;margin:0}
+  #publications h2::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+  #publications details[open] h2::after{transform:rotate(45deg) translate(-2px,-2px)}
+  #publications summary:hover h2{color:var(--teal-d)}
+  #publications summary:focus-visible{outline:2px solid var(--teal-d);outline-offset:3px}
+  #publications details[open] summary{margin-bottom:6px}
+
   .pub{display:flex;gap:16px;padding:2px 0 4px}
   .pub .yr{flex:0 0 68px;font-variant-numeric:tabular-nums;color:var(--faint);font-size:14px;padding-top:2px}
   .pub .t{font-weight:600}
@@ -208,7 +217,8 @@
     </section>
 
     <section id="publications">
-      <h2>Publications &amp; writing</h2>
+      <details open>
+        <summary><h2>Publications &amp; writing</h2></summary>
       <div class="pub">
         <div class="yr">2026</div>
         <div class="body">
@@ -304,6 +314,7 @@
         </div>
       </div>
       <p class="more">Full list: <a href="https://scholar.google.com/citations?user=11qgBWAAAAAJ&hl=en">Google&nbsp;Scholar</a> · <a href="https://orcid.org/0000-0003-2091-2114">ORCID</a> · <a href="https://www.researchgate.net/scientific-contributions/Klara-Kaleb-2134713766">ResearchGate</a>.</p>
+      </details>
     </section>
 
     <section id="service">
@@ -342,29 +353,29 @@
 
     <section id="patents">
       <h2>Patents</h2>
-      <p>US Patent Application × 3 (co-inventor, <a href="https://x.company/">Google&nbsp;X</a>).</p>
+      <p>Co-inventor on three US patent applications at <a href="https://x.company/">Google&nbsp;X</a>.</p>
       <div class="pub">
         <div class="yr">2026</div>
         <div class="body">
-          <div class="t"><a href="https://patents.google.com/?inventor=Klara+Kaleb&q=%22Segmenting+text+using+machine+learning+models%22">Segmenting text using machine learning models</a></div>
-          <div class="meta">US Patent Application 18/785,645 · co-inventor.</div>
+          <div class="t"><a href="https://patents.google.com/patent/US20260030446A1/en">Segmenting text using machine learning models</a></div>
+          <div class="meta">US application 18/785,645 · Pending</div>
         </div>
       </div>
       <div class="pub">
         <div class="yr">2024</div>
         <div class="body">
-          <div class="t"><a href="https://patents.google.com/?inventor=Klara+Kaleb&q=%22Task+performance+using+language+models%22">Task performance using language models</a></div>
-          <div class="meta">US Patent Application 18/674,444 · co-inventor.</div>
+          <div class="t"><a href="https://patents.google.com/patent/US20240394286A1/en">Task performance using language models</a></div>
+          <div class="meta">US application 18/674,444 · Pending</div>
         </div>
       </div>
       <div class="pub">
         <div class="yr">2024</div>
         <div class="body">
           <div class="t"><a href="https://patents.google.com/patent/US20240289733A1/en">Large language model interface for supply chain networks</a></div>
-          <div class="meta">US Patent Application 18/589,228 · co-inventor.</div>
+          <div class="meta">US application 18/589,228 · Abandoned</div>
         </div>
       </div>
-      <p class="more">Up-to-date list on <a href="https://scholar.google.com/citations?user=11qgBWAAAAAJ&hl=en">Google&nbsp;Scholar</a>.</p>
+      <p class="more">Years indicate publication dates. Application statuses from Google Patents, checked 17 December 2026.</p>
     </section>
 
     <section id="teaching">
@@ -429,6 +440,13 @@
 
 </div>
 <script>
+  const publications = document.querySelector('#publications details');
+  function showPublications() { publications.open = true; }
+  document.querySelector('a[href="#publications"]').addEventListener('click', showPublications);
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#publications') showPublications();
+  });
+
   /* assemble email at runtime so scrapers don't harvest it from the HTML */
   (function(){var p=['kkaleb.phd','gmail.com'],a=document.getElementById('em');
    if(a){var m=p[0]+'@'+p[1];a.href='mailto:'+m;a.title=m;}})();
