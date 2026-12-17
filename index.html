@@ -45,55 +45,64 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+  const root = document.documentElement;
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference;
+  try { preference = localStorage.getItem('theme'); } catch {}
+  function applyTheme() {
+    root.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
+  }
+  applyTheme();
+</script>
 <style>
   :root{
-    --bg:#fbf8f1; --surface:#ffffff; --tx:#2b3038; --dim:#6f6a60; --faint:#948d80;
-    --teal:#0a7d80; --teal-d:#086467; --rust:#b5502e;
+    --bg:#fbf8f1; --surface:#ffffff; --tx:#2b3038; --dim:#595853; --faint:#948d80;
+    --teal:#08686a; --teal-d:#086467; --rust:#a0472a;
     --bd:#eae2d3; --shadow:0 1px 2px rgba(60,50,30,.04),0 8px 24px rgba(60,50,30,.05);
     --serif:'Lora',Georgia,serif; --sans:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
   }
-  @media (prefers-color-scheme:dark){:root{
+  :root[data-theme="dark"]{
+    color-scheme:dark;
     --bg:#15140f; --surface:#1c1b16; --tx:#e9e4d8; --dim:#a8a094; --faint:#7f786c;
     --teal:#4fb6b2; --teal-d:#6ac6c2; --rust:#d98b60;
     --bd:#2c2a22; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
-  }}
+  }
+  .intro-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+  .intro-head h2{margin:0}
+  #theme{display:flex;align-items:center;gap:7px;font:500 14px var(--sans);color:var(--dim);cursor:pointer;background:none;border:0;min-height:44px;padding:0 4px}
+  #theme[hidden],#theme .sun,[data-theme="dark"] #theme .moon{display:none}
+  [data-theme="dark"] #theme .sun{display:block}
+  #theme:hover{color:var(--rust)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
   a{color:var(--teal);text-decoration:none}
   a:hover{color:var(--rust);text-decoration:underline;text-underline-offset:2px}
 
-  .page{max-width:1120px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:290px 1fr;gap:64px;align-items:start}
-
-  /* sidebar */
-  aside.side{position:sticky;top:0;padding:52px 0 40px}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .page{max-width:1100px;margin:auto;padding:48px 32px;display:grid;grid-template-columns:246px minmax(0,1fr);gap:clamp(44px,6vw,80px);align-items:start}
   .side-photo{margin:0}
-  .side-photo img,.side-photo .mono{width:100%;max-width:230px;aspect-ratio:auto;border-radius:16px;box-shadow:var(--shadow);display:block}
-  .side-photo .mono{aspect-ratio:3/4;background:linear-gradient(135deg,var(--teal),var(--rust));color:#fff;font-family:var(--serif);font-weight:700;font-size:52px;align-items:center;justify-content:center}
-  .side-photo figcaption{font-size:11px;color:var(--faint);margin-top:9px;max-width:230px;line-height:1.4}
-  aside h1{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.12;margin:22px 0 8px}
-  .title{font-size:14px;color:var(--dim);margin:0 0 4px}
-  .title b{color:var(--teal-d);font-weight:600}
-  .blurb{font-size:13.5px;color:var(--faint);margin:8px 0 16px}
-  .links{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
-  .links a{font-size:13px;font-weight:500;color:var(--dim);border:1px solid var(--bd);border-radius:999px;padding:4px 11px;background:var(--surface)}
-  .links a:hover{color:var(--rust);border-color:var(--rust);text-decoration:none}
-  .snav{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--bd);padding-top:14px}
-  .snav a{font-size:13.5px;color:var(--dim);padding:3px 0}
-  .snav a:hover{color:var(--rust);text-decoration:none}
-
-  /* main */
-  main{min-width:0;padding:52px 0 40px}
-  section{padding:0 0 34px}
-  h2{font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--rust);margin:0 0 16px}
+  .side-photo img,.side-photo .mono{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 75%;border-radius:12px}
+  .side-photo .mono{background:var(--teal-d);color:var(--bg);font:700 44px var(--serif);align-items:center;justify-content:center}
+  figcaption{font-size:14px;line-height:1.45;margin-top:9px;color:var(--dim)}
+  h1,h2{font-family:var(--serif);line-height:1.24;letter-spacing:-.025em}
+  h1{font-size:36px;margin:20px 0 6px}
+  .title{font-size:16px;line-height:1.55;margin-bottom:16px}
+  .title a{font-weight:600}
+  .links,.snav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+  .snav{margin-top:20px;border-top:1px solid var(--bd);padding-top:16px;flex-direction:column;align-items:flex-start}
+  .snav a{color:var(--tx)}
+  .snav a:hover{color:var(--rust)}
+  @media(min-width:901px) and (min-height:810px){.side{position:sticky;top:24px}}
+  section{scroll-margin-top:26px;margin-bottom:42px}
+  h2{font-weight:600;font-size:26px;color:var(--rust);margin:0 0 16px}
   p{margin:0 0 14px}
-  .lead{font-size:17px}
-  main p, .edu .ei{text-align:justify;hyphens:auto}
-  section:first-child{padding-top:4px}
-
-  .tags{display:flex;flex-wrap:wrap;gap:9px}
-  .tag{font-size:13.5px;color:var(--tx);background:var(--surface);border:1px solid var(--bd);border-radius:8px;padding:6px 11px}
-  .tag b{color:var(--teal-d)}
+  #about p:last-child{margin-bottom:0}
+  #research{scroll-margin-top:24px}
+  .lead{font-size:18px;line-height:1.6}
+  .lead a{font-weight:500}
 
   #publications summary{cursor:pointer;list-style:none}
   #publications summary::-webkit-details-marker{display:none}
@@ -104,18 +113,21 @@
   #publications summary:focus-visible{outline:2px solid var(--teal-d);outline-offset:3px}
   #publications details[open] summary{margin-bottom:6px}
 
-  .pub{display:flex;gap:16px;padding:2px 0 4px}
-  .pub .yr{flex:0 0 68px;font-variant-numeric:tabular-nums;color:var(--faint);font-size:14px;padding-top:2px}
-  .pub .t{font-weight:600}
-  .pub .meta{font-size:14px;color:var(--dim);margin-top:2px}
-  .pub .meta .venue{font-style:italic}
-  .pub .auth{font-size:13.5px;color:var(--dim);margin-top:2px}
-  .pub .auth .me{color:var(--tx);font-weight:600}
-  .pub .plinks{margin-top:5px;font-size:13px;display:flex;gap:12px}
-  .edu{padding:2px 0 14px}
-  .edu .deg{font-weight:600}
-  .edu .ei{font-size:14px;color:var(--dim);margin-top:2px}
-  .more{font-size:13.5px;color:var(--dim);margin-top:12px}
+  .pub{display:grid;grid-template-columns:5.8rem minmax(0,1fr);gap:16px}
+  .pub+.pub{margin-top:22px}
+  .yr{font-variant-numeric:tabular-nums;color:var(--dim);font-size:15px}
+  .t{font-weight:600;line-height:1.5}
+  .meta,.auth,.more{font-size:15px;color:var(--dim);line-height:1.55;margin-top:5px}
+  .more{margin-top:22px}
+  .me,.venue,.venue a{color:var(--tx);font-weight:600}
+  .oral{color:var(--rust);font-weight:600}
+  .plinks{margin-top:6px;font-size:15px;display:flex;gap:6px 18px;flex-wrap:wrap;font-weight:500}
+  .plinks a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  #projects .pub,#publications .pub,#patents .pub{grid-template-columns:3rem minmax(0,1fr)}
+  #projects .meta{color:var(--tx);font-size:16px}
+  #projects .t,#publications .t{font-size:17px}
+  #publications .pub+.pub{margin-top:28px}
+  #publications .meta{color:var(--tx)}
   .svc{display:grid;grid-template-columns:max-content 1fr;gap:16px 24px;margin:0}
   .svc dt{font-weight:600}
   .svc dd,.svc ul{margin:0;padding:0;list-style:none}
@@ -128,18 +140,29 @@
 
   .photo1{margin:16px 0 0}
   .photo1 img{width:100%;border-radius:12px;box-shadow:var(--shadow);display:block}
-  .photo1 figcaption{font-size:11.5px;color:var(--faint);margin-top:7px}
-
-  footer{border-top:1px solid var(--bd);padding-top:20px;color:var(--faint);font-size:13px}
-
-  @media (max-width:860px){
-    .page{grid-template-columns:1fr;gap:0;padding:0 22px}
-    aside.side{position:static;padding:40px 0 8px;text-align:center}
-    .side-photo img,.side-photo .mono{margin:0 auto}
-    .side-photo figcaption{margin-left:auto;margin-right:auto}
-    .links{justify-content:center}
-    .snav{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px}
-    main{padding-top:20px}
+  footer{border-top:1px solid var(--bd);padding-top:20px;color:var(--dim);font-size:14px}
+  @media(max-width:900px){
+    .page{display:block;max-width:760px;padding:30px 24px}
+    .side{display:grid;grid-template-columns:170px 1fr;gap:0 28px;align-items:start;margin-bottom:32px}
+    .side-photo{grid-row:1/4}
+    h1{margin:0 0 6px}
+    .snav{grid-column:1/-1;flex-direction:row;gap:6px 20px}
+  }
+  @media(max-width:600px){
+    .page{padding:24px 20px}
+    .side{grid-template-columns:110px 1fr;gap:0 16px}
+    .side-photo{grid-row:1/3}
+    .side-photo figcaption{display:none}
+    h1{font-size:clamp(24px,6.6vw,30px)}
+    .title{font-size:15px;line-height:1.4;margin:0}
+    .links{grid-column:1/-1;margin-top:16px;justify-content:center}
+    .snav{margin-top:14px;padding-top:12px;gap:7px 14px;justify-content:center}
+    .snav a[href="#about"]{display:none}
+    h2{font-size:23px}
+    .lead{font-size:17px}
+    .page .pub{display:block}
+    .yr{margin-bottom:3px}
+    section{margin-bottom:34px}
   }
 </style>
 </head>
@@ -151,13 +174,11 @@
       <img src="coco.jpg" alt="Klara Kaleb with Coco, her golden retriever, on a coastal hike"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
       <div class="mono" style="display:none" aria-hidden="true">KK</div>
-      <figcaption>With Coco, my 15-year-old golden sidekick.</figcaption>
+      <figcaption>With Coco, my golden sidekick.</figcaption>
     </figure>
     <h1>Klara Kaleb</h1>
-    <p class="title">Senior Research Associate in Machine&nbsp;Learning<br><b>University of Oxford</b></p>
-    <p class="blurb">A computational scientist applying machine learning across genomes, brains and language — now to the scientific process and the environment.</p>
+    <p class="title">Senior Research Associate in Machine Learning<br><a href="https://www.stats.ox.ac.uk/people/dr-klara-kaleb">University of Oxford</a></p>
     <div class="links">
-      <a href="https://www.stats.ox.ac.uk/people/dr-klara-kaleb">Oxford</a>
       <a href="https://github.com/klarakaleb">GitHub</a>
       <a href="https://scholar.google.com/citations?user=11qgBWAAAAAJ&hl=en">Scholar</a>
       <a href="https://orcid.org/0000-0003-2091-2114">ORCID</a>
@@ -165,33 +186,32 @@
       <a href="https://bsky.app/profile/klarakaleb.bsky.social">Bluesky</a>
       <a href="https://x.com/klarakaleb">X</a>
     </div>
-    <nav class="snav">
+    <nav class="snav" aria-label="On this page">
       <a href="#about">About</a>
-      <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
       <a href="#service">Talks &amp; service</a>
-      <a href="#education">Education</a>
-      <a href="#patents">Patents</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#awards">Awards</a>
-      <a href="#beyond">Off the clock</a>
       <a href="#contact">Contact</a>
     </nav>
   </aside>
 
   <main>
     <section id="about">
-      <h2>About</h2>
-      <p>I'm a Senior Research Associate in Machine Learning in Oxford's <a href="https://www.stats.ox.ac.uk/">Department of Statistics</a>, funded by the <a href="https://www.leverhulme.ac.uk/">Leverhulme Trust</a> and supervised by <a href="https://www.stats.ox.ac.uk/~teh/">Prof Yee Whye Teh</a>, <a href="https://www.biology.ox.ac.uk/people/nathalie-seddon">Prof Nathalie Seddon</a> and <a href="https://naturerecovery.ox.ac.uk/people/steven-reece/">Dr Steven Reece</a>. I use large language models, NLP and information retrieval to mine the evidence base for nature-based solutions to climate change, with the <a href="https://naturerecovery.ox.ac.uk/">Leverhulme Centre for Nature Recovery</a> and the <a href="https://www.naturebasedsolutionsinitiative.org/">Nature-based Solutions Initiative</a>. It's also a vantage point onto other projects — mainly LLM robustness and its real-world applications.</p>
-      <p>Before Oxford, I worked across computational sciences: comparative genomics in Switzerland on the <a href="https://omabrowser.org/">OMA project</a>; a PhD in computational neuroscience at <a href="https://www.imperial.ac.uk/">Imperial</a> — during which I also worked with <a href="https://barefootlaw.org/">BarefootLaw</a> on <a href="https://github.com/Clopath-Lab/bfl-winnie-public">Winnie</a>, an NLP tool widening access to justice across East Africa; and a research residency at <a href="https://x.company/">X, Alphabet's moonshot factory</a>, probing frontier LLMs and helping start its <a href="https://x.company/blog/posts/moonshot-for-professional-intelligence/">moonshot for professional intelligence</a>.</p>
-      <p>If there's a through-line, it's the kind of problem I'm drawn to: <a href="https://en.wikipedia.org/wiki/Wicked_problem">wicked ones</a> — messy, cross-disciplinary, resistant to any single method. I try to <a href="https://urilevine.com/book/">fall in love with the problem, not the solution</a> — and follow it wherever it leads.</p>
-      <p>Increasingly, that pulls me toward mission-driven applied ML — agents for science, and AI for climate and the environment — and toward teams building toward those goals at scale.</p>
-    </section>
-
-    <section id="research">
-      <h2>Research interests</h2>
-      <p>Large language models and NLP — their evaluation, robustness and real-world applications; AI agents and evidence synthesis for the scientific process, especially nature-based solutions and climate; and neuro-AI, taking learning inspiration from the brain.</p>
+      <div class="intro-head">
+        <h2>About</h2>
+        <button id="theme" type="button" hidden>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          </svg>
+          <span></span>
+        </button>
+      </div>
+      <p class="lead">I study how AI can help us make sense of scientific evidence and how we can check the research it produces.</p>
+      <p id="research">At Oxford, I use language models and information retrieval to study the evidence for nature-based solutions to climate change. I work with the <a href="https://naturerecovery.ox.ac.uk/">Leverhulme Centre for Nature Recovery</a> and the <a href="https://www.naturebasedsolutionsinitiative.org/">Nature-based Solutions Initiative</a>.</p>
+      <p>With <a href="https://paperena.ai/">Paperena</a>, I study how AI agents write, review and revise research. I also helped build <a href="https://github.com/Agents4Academia-AI/prior">PRIOR</a> to trace claims back to their sources and see where papers disagree.</p>
+      <p>My path here took me from <a href="https://omabrowser.org/">comparative genomics</a> in Switzerland to a PhD in computational neuroscience at <a href="https://www.imperial.ac.uk/">Imperial</a>. Along the way, I helped <a href="https://barefootlaw.org/">BarefootLaw</a> build <a href="https://github.com/Clopath-Lab/bfl-winnie-public">Winnie</a> to widen access to legal advice in East Africa, and worked on <a href="https://x.company/blog/posts/moonshot-for-professional-intelligence/">professional intelligence</a> as an AI resident at <a href="https://x.company/">Google X</a>.</p>
+      <p class="meta">My work in Oxford’s <a href="https://www.stats.ox.ac.uk/">Department of Statistics</a> is funded by the <a href="https://www.leverhulme.ac.uk/">Leverhulme Trust</a>. My supervisors are <a href="https://www.stats.ox.ac.uk/~teh/">Yee Whye Teh</a>, <a href="https://www.biology.ox.ac.uk/people/nathalie-seddon">Nathalie Seddon</a> and <a href="https://naturerecovery.ox.ac.uk/people/steven-reece/">Steven Reece</a>.</p>
     </section>
 
     <section id="projects">
@@ -200,16 +220,16 @@
         <div class="yr">2026</div>
         <div class="body">
           <div class="t"><a href="https://paperena.ai/">Paperena</a></div>
-          <div class="meta">How can we tell whether research by AI agents holds up? I work on Paperena, where agents write, review and revise papers. We track what changes along the way so we can check whether peer review catches mistakes and whether revisions fix them.</div>
-          <div class="plinks"><a href="https://paperena.ai/">Site</a><a href="https://openreview.net/forum?id=WuBRy2Jpxe">Paper</a></div>
+          <div class="meta">Does peer review catch errors in AI-generated papers? We follow each paper from its first draft through review and revision to see which mistakes reviewers spot and which ones the authors fix.</div>
+          <div class="plinks"><a href="https://paperena.ai/">Project</a><a href="https://openreview.net/forum?id=WuBRy2Jpxe">Paper</a></div>
         </div>
       </div>
       <div class="pub">
         <div class="yr">2026</div>
         <div class="body">
           <div class="t"><a href="https://github.com/Agents4Academia-AI">Agents4Academia</a></div>
-          <div class="meta">Co-founded and organised a 22-person hackathon across <a href="https://www.ox.ac.uk/">Oxford</a> / <a href="https://www.nus.edu.sg/">NUS</a> / <a href="https://www.ntu.edu.sg/">NTU</a>. Shipped five open-source agents for academic workflows. Co-architected <b><a href="https://github.com/Agents4Academia-AI/prior">Prior</a></b>: an auditable, agentic literature-contribution graph over research fields — provenance, cross-paper typed relations, and surfaced contradictions — with an <a href="https://www.ipcc.ch/">IPCC</a>-inspired framework for evidence calibration in development. Sponsored by <a href="https://www.anthropic.com/">Anthropic</a>.</div>
-          <div class="plinks"><a href="https://www.agents4academia.org/">Site</a><a href="https://github.com/Agents4Academia-AI">GitHub</a></div>
+          <div class="meta">I co-founded Agents4Academia and organised a hackathon for 22 people from <a href="https://www.ox.ac.uk/">Oxford</a>, <a href="https://www.nus.edu.sg/">NUS</a> and <a href="https://www.ntu.edu.sg/">NTU</a>. Together we built five open-source agents for academic work. I helped design <b><a href="https://github.com/Agents4Academia-AI/prior">PRIOR</a></b> and am working on an <a href="https://www.ipcc.ch/">IPCC</a>-inspired way to assess the strength of evidence. Sponsored by <a href="https://www.anthropic.com/">Anthropic</a>.</div>
+          <div class="plinks"><a href="https://www.agents4academia.org/">Project</a><a href="https://github.com/Agents4Academia-AI">Code</a></div>
         </div>
       </div>
       <div class="pub">
@@ -217,7 +237,7 @@
         <div class="body">
           <div class="t"><a href="https://cu-esiil.github.io/envirollm/">EnviroLLM</a></div>
           <div class="meta">Working-group member of an <a href="https://esiil.org/">ESIIL</a>-led initiative developing best practices and tooling for AI-assisted text analysis in environmental research and policy.</div>
-          <div class="plinks"><a href="https://cu-esiil.github.io/envirollm/">Site</a></div>
+          <div class="plinks"><a href="https://cu-esiil.github.io/envirollm/">Project</a></div>
         </div>
       </div>
     </section>
@@ -230,8 +250,8 @@
         <div class="body">
           <div class="t"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=11qgBWAAAAAJ&amp;citation_for_view=11qgBWAAAAAJ:0EnyYjriUFMC">PRIOR: Inspectable Contribution Maps for Scientific Synthesis</a></div>
           <div class="auth"><b class="me">Klara Kaleb</b>, Harit Vishwakarma, Callum Young, Yee Whye Teh</div>
-          <div class="meta"><span class="venue"><a href="https://aiasciworkshop.github.io/">AIASci Workshop</a></span>, AIAS+, 2026.</div>
-          <div class="plinks"><a href="https://aiasciworkshop.github.io/">Workshop</a><a href="https://github.com/Agents4Academia-AI/prior">Code</a></div>
+          <div class="meta"><span class="venue"><a href="https://aiasciworkshop.github.io/">AIASci Workshop</a></span>, AIAS+, 2026 · <span class="oral">Oral presentation</span></div>
+          <div class="plinks"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=11qgBWAAAAAJ&amp;citation_for_view=11qgBWAAAAAJ:0EnyYjriUFMC">Scholar</a><a href="https://github.com/Agents4Academia-AI/prior">Code</a><a href="https://agents4academia-ai.github.io/prior/talks/aiasci-2026/PRIOR.html">Slides</a></div>
         </div>
       </div>
       <div class="pub">
@@ -240,7 +260,7 @@
           <div class="t"><a href="https://openreview.net/forum?id=WuBRy2Jpxe">Paperena: Reliable Science from Unreliable AI</a></div>
           <div class="auth">Harit Vishwakarma, Amit Vishwakarma, <b class="me">Klara Kaleb</b>, Iacopo Ghinassi, T. Duy Nguyen-Hien, Sahel Iqbal, Eleanor Trollope, Quan Pham, Zhi Zheng, Shaurya Agrawal, Frederic Sala, Luke Ong, Wee Sun Lee, Yee Whye Teh</div>
           <div class="meta"><span class="venue"><a href="https://ai4metascience.org/papers.html">AI for Meta-Science Workshop</a></span>, NeurIPS, 2026.</div>
-          <div class="plinks"><a href="https://openreview.net/forum?id=WuBRy2Jpxe">OpenReview</a><a href="https://paperena.ai/">Project</a></div>
+          <div class="plinks"><a href="https://openreview.net/forum?id=WuBRy2Jpxe">Paper</a><a href="https://paperena.ai/">Project</a></div>
         </div>
       </div>
       <div class="pub">
@@ -249,7 +269,7 @@
           <div class="t"><a href="https://openreview.net/forum?id=sU1uZxrIQw">Don&rsquo;t Be Choosy: Scoring over Choosing for Verbalized LLM Confidence</a></div>
           <div class="auth">Harit Vishwakarma, <b class="me">Klara Kaleb</b>, Yee Whye Teh</div>
           <div class="meta"><span class="venue"><a href="https://uncertainlp.github.io/">UncertaiNLP Workshop</a></span>, <a href="https://2026.emnlp.org/">EMNLP</a>, 2026.</div>
-          <div class="plinks"><a href="https://openreview.net/forum?id=sU1uZxrIQw">OpenReview</a></div>
+          <div class="plinks"><a href="https://openreview.net/forum?id=sU1uZxrIQw">Paper</a></div>
         </div>
       </div>
       <div class="pub">
@@ -258,7 +278,7 @@
           <div class="t"><a href="https://arxiv.org/abs/2603.00718">SkillCraft: Can LLM Agents Learn to Use Tools Skillfully?</a></div>
           <div class="auth">Shiqi Chen, Jingze Gai, Ruochen Zhou, Jinghan Zhang, Tongyao Zhu, Junlong Li, Kangrui Wang, Zihan Wang, Zhengyu Chen, <b class="me">Klara Kaleb</b>, Ning Miao, Siyang Gao, Cong Lu, Manling Li, Junxian He, Yee Whye Teh</div>
           <div class="meta">Accepted at <span class="venue"><a href="https://iclr.cc/Conferences/2027">ICLR 2027</a></span>. arXiv:2603.00718, 2026.</div>
-          <div class="plinks"><a href="https://arxiv.org/abs/2603.00718">arXiv</a></div>
+          <div class="plinks"><a href="https://arxiv.org/abs/2603.00718">Paper</a></div>
         </div>
       </div>
       <div class="pub">
@@ -267,7 +287,7 @@
           <div class="t"><a href="https://arxiv.org/abs/2506.01687">StochasTok: Improving Fine-Grained Subword Understanding in LLMs</a></div>
           <div class="auth">Anya Sims, Thom Foster, <b class="me">Klara Kaleb</b>, Tuan-Duy H. Nguyen, Joseph Lee, Jakob N. Foerster, Yee Whye Teh, Cong Lu</div>
           <div class="meta"><span class="venue"><a href="https://workshop-llm-reasoning-planning.github.io/">Workshop on Reasoning &amp; Planning for LLMs</a></span>, <a href="https://iclr.cc/Conferences/2025">ICLR</a>, 2025.</div>
-          <div class="plinks"><a href="https://arxiv.org/abs/2506.01687">arXiv</a><a href="https://github.com/anyasims/stochastok">Code</a></div>
+          <div class="plinks"><a href="https://arxiv.org/abs/2506.01687">Paper</a><a href="https://github.com/anyasims/stochastok">Code</a></div>
         </div>
       </div>
       <div class="pub">
@@ -276,6 +296,7 @@
           <div class="t"><a href="https://naturerecovery.ox.ac.uk/news/supporting-oxfordshires-local-nature-recovery-strategy/">Oxfordshire Local Nature Recovery Strategy — phase 3 consultation: analysis of responses</a></div>
           <div class="auth">Alison Smith, Martha Crockatt, <b class="me">Klara Kaleb</b></div>
           <div class="meta"><span class="venue"><a href="https://naturerecovery.ox.ac.uk/">Leverhulme Centre for Nature Recovery</a></span>, 2025.</div>
+          <div class="plinks"><a href="https://naturerecovery.ox.ac.uk/news/supporting-oxfordshires-local-nature-recovery-strategy/">Report</a></div>
         </div>
       </div>
       <div class="pub">
@@ -284,7 +305,7 @@
           <div class="t"><a href="https://openreview.net/forum?id=xavWvnJTST">Feedback control guides credit assignment in recurrent neural networks</a></div>
           <div class="auth"><b class="me">Klara Kaleb</b>, Barbara Feulner, Juan A. Gallego, Claudia Clopath</div>
           <div class="meta"><span class="venue"><a href="https://neurips.cc/">NeurIPS</a></span> (Advances in Neural Information Processing Systems 37), 2024.</div>
-          <div class="plinks"><a href="https://github.com/klarakaleb/feedback-control">Code</a></div>
+          <div class="plinks"><a href="https://openreview.net/forum?id=xavWvnJTST">Paper</a><a href="https://github.com/klarakaleb/feedback-control">Code</a></div>
         </div>
       </div>
       <div class="pub">
@@ -293,6 +314,7 @@
           <div class="t"><a href="https://spiral.imperial.ac.uk/entities/publication/cd2ff196-8155-462e-b11d-f55b7ed2b85f">From bottom-up to top-down: a computational exploration of plasticity in neural networks of the brain</a></div>
           <div class="auth"><b class="me">Klara Kaleb</b></div>
           <div class="meta">PhD thesis · <span class="venue"><a href="https://www.imperial.ac.uk/">Imperial College London</a></span>, 2024. Funded by the <a href="https://wellcome.org/">Wellcome Trust</a>.</div>
+          <div class="plinks"><a href="https://spiral.imperial.ac.uk/entities/publication/cd2ff196-8155-462e-b11d-f55b7ed2b85f">Thesis</a></div>
         </div>
       </div>
       <div class="pub">
@@ -301,6 +323,7 @@
           <div class="t"><a href="https://doi.org/10.1016/j.celrep.2021.109577">Network-centered homeostasis through inhibition maintains hippocampal spatial map and cortical circuit function</a></div>
           <div class="auth"><b class="me">Klara Kaleb</b>, Victor Pedrosa, Claudia Clopath</div>
           <div class="meta"><span class="venue"><a href="https://www.cell.com/cell-reports/home">Cell Reports</a></span>, 2021.</div>
+          <div class="plinks"><a href="https://doi.org/10.1016/j.celrep.2021.109577">Paper</a></div>
         </div>
       </div>
       <div class="pub">
@@ -309,6 +332,7 @@
           <div class="t"><a href="https://doi.org/10.12688/f1000research.17548.2">Expanding the Orthologous Matrix (OMA) programmatic interfaces: REST API and the OmaDB packages for R and Python</a></div>
           <div class="auth"><b class="me">Klara Kaleb</b>, Alex Warwick Vesztrocy, Adrian Altenhoff, Christophe Dessimoz</div>
           <div class="meta"><span class="venue"><a href="https://f1000research.com/">F1000Research</a></span>, 2019 · R package on <a href="https://bioconductor.org/packages/OmaDB">Bioconductor</a> (5,600+ downloads).</div>
+          <div class="plinks"><a href="https://doi.org/10.12688/f1000research.17548.2">Paper</a><a href="https://bioconductor.org/packages/OmaDB">R package</a></div>
         </div>
       </div>
       <div class="pub">
@@ -317,6 +341,7 @@
           <div class="t"><a href="https://doi.org/10.1093/nar/gkx1019">The OMA orthology database in 2018: retrieving evolutionary relationships among all domains of life through richer web and programmatic interfaces</a></div>
           <div class="auth">Adrian M. Altenhoff, Natasha M. Glover, Clément-Marie Train, <b class="me">Klara Kaleb</b>, Alex Warwick Vesztrocy, David Dylus, Tarcisio M. de Farias, Karina Zile, Charles Stevenson, Jiao Long, Henning Redestig, Gaston H. Gonnet, Christophe Dessimoz</div>
           <div class="meta"><span class="venue"><a href="https://academic.oup.com/nar">Nucleic Acids Research</a></span>, 2018.</div>
+          <div class="plinks"><a href="https://doi.org/10.1093/nar/gkx1019">Paper</a></div>
         </div>
       </div>
       <p class="more">Full list: <a href="https://scholar.google.com/citations?user=11qgBWAAAAAJ&hl=en">Google&nbsp;Scholar</a> · <a href="https://orcid.org/0000-0003-2091-2114">ORCID</a> · <a href="https://www.researchgate.net/scientific-contributions/Klara-Kaleb-2134713766">ResearchGate</a>.</p>
@@ -328,7 +353,7 @@
       <dl class="svc">
         <dt>Oral presentation</dt>
         <dd><a href="https://aiasciworkshop.github.io/">PRIOR: Inspectable Contribution Maps for Scientific Synthesis</a><br>
-          AIASci Workshop at AIAS+, 2026</dd>
+          AIASci Workshop at AIAS+, 2026 · <a href="https://agents4academia-ai.github.io/prior/talks/aiasci-2026/PRIOR.html">Slides</a></dd>
         <dt>Posters</dt>
         <dd>
           <ul>
@@ -469,6 +494,20 @@
 
 </div>
 <script>
+  const toggle = document.getElementById('theme');
+  function updateTheme() {
+    applyTheme();
+    toggle.querySelector('span').textContent = root.dataset.theme === 'dark' ? 'Day mode' : 'Night mode';
+  }
+  updateTheme();
+  toggle.hidden = false;
+  systemTheme.addEventListener('change', updateTheme);
+  toggle.addEventListener('click', () => {
+    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    updateTheme();
+    try { localStorage.setItem('theme', preference); } catch {}
+  });
+
   const publications = document.querySelector('#publications details');
   function showPublications() { publications.open = true; }
   document.querySelector('a[href="#publications"]').addEventListener('click', showPublications);
