@@ -70,17 +70,15 @@
   }
   .intro-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
   .intro-head h2{margin:0}
-  #theme{display:flex;gap:2px;border:1px solid var(--dim);background:var(--surface);padding:2px;border-radius:28px}
+  #theme{display:flex;align-items:center;gap:9px;min-height:44px;padding:0;border:0;background:none;color:var(--dim);font:500 13px var(--sans);cursor:pointer}
   #theme[hidden]{display:none}
-  #theme label{position:relative;cursor:pointer}
-  #theme input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
-  #theme span{display:flex;align-items:center;justify-content:center;gap:4px;min-width:62px;min-height:28px;border-radius:22px;font-size:13px;font-weight:500}
-  #theme svg{width:15px;height:15px}
-  @media(pointer:coarse){#theme input{top:-8px;bottom:-8px;height:calc(100% + 16px)}}
-  #theme label:hover span{background:var(--bd)}
-  #theme input:checked+span{color:var(--bg);background:var(--teal-d)}
-  #theme input:focus-visible+span{outline:2px solid var(--rust);outline-offset:3px}
-  @media(forced-colors:active){#theme input:checked+span{outline:2px solid Highlight}}
+  #theme .track{display:flex;align-items:center;width:38px;height:20px;padding:3px;border-radius:12px;background:var(--teal-d)}
+  #theme .track::before{content:"";width:14px;height:14px;background:var(--bg);border-radius:50%}
+  #theme[aria-checked="true"] .track::before{transform:translateX(18px)}
+  #theme[aria-checked="false"] .day,#theme[aria-checked="true"] .night{color:var(--teal-d);font-weight:600}
+  #theme:hover .track{background:var(--teal)}
+  @media(prefers-reduced-motion:no-preference){#theme .track::before{transition:transform .18s ease}}
+  @media(forced-colors:active){#theme .track{forced-color-adjust:none;background:ButtonText}#theme .track::before{background:ButtonFace}}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
@@ -207,16 +205,11 @@
     <section id="about">
       <div class="intro-head">
         <h2>About</h2>
-        <div id="theme" role="radiogroup" aria-label="Colour theme" hidden>
-          <label>
-            <input type="radio" name="theme" value="light">
-            <span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Day</span>
-          </label>
-          <label>
-            <input type="radio" name="theme" value="dark">
-            <span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Night</span>
-          </label>
-        </div>
+        <button id="theme" type="button" role="switch" aria-label="Night mode" aria-checked="false" hidden>
+          <span class="day">Day</span>
+          <span class="track" aria-hidden="true"></span>
+          <span class="night">Night</span>
+        </button>
       </div>
       <p id="research">I'm a Senior Research Associate in Machine Learning in Oxford's <a href="https://www.stats.ox.ac.uk/">Department of Statistics</a>, funded by the <a href="https://www.leverhulme.ac.uk/">Leverhulme Trust</a> and supervised by <a href="https://www.stats.ox.ac.uk/~teh/">Prof Yee Whye Teh</a>, <a href="https://www.biology.ox.ac.uk/people/nathalie-seddon">Prof Nathalie Seddon</a> and <a href="https://naturerecovery.ox.ac.uk/people/steven-reece/">Dr Steven Reece</a>. I use large language models, NLP and information retrieval to mine the evidence base for nature-based solutions to climate change, with the <a href="https://naturerecovery.ox.ac.uk/">Leverhulme Centre for Nature Recovery</a> and the <a href="https://www.naturebasedsolutionsinitiative.org/">Nature-based Solutions Initiative</a>. It's also a vantage point onto other projects — mainly LLM robustness and its real-world applications.</p>
       <p>Before Oxford, I worked across computational sciences: comparative genomics in Switzerland on the <a href="https://omabrowser.org/">OMA project</a>; a PhD in computational neuroscience at <a href="https://www.imperial.ac.uk/">Imperial</a> — during which I also worked with <a href="https://barefootlaw.org/">BarefootLaw</a> on <a href="https://github.com/Clopath-Lab/bfl-winnie-public">Winnie</a>, an NLP tool widening access to justice across East Africa; and a research residency at <a href="https://x.company/">X, Alphabet's moonshot factory</a>, probing frontier LLMs and helping start its <a href="https://x.company/blog/posts/moonshot-for-professional-intelligence/">moonshot for professional intelligence</a>.</p>
@@ -507,13 +500,13 @@
   const toggle = document.getElementById('theme');
   function updateTheme() {
     applyTheme();
-    for (const input of toggle.querySelectorAll('input')) input.checked = input.value === root.dataset.theme;
+    toggle.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
   }
   updateTheme();
   toggle.hidden = false;
   systemTheme.addEventListener('change', updateTheme);
-  toggle.addEventListener('change', event => {
-    preference = event.target.value;
+  toggle.addEventListener('click', () => {
+    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
     updateTheme();
     try { localStorage.setItem('theme', preference); } catch {}
   });
