@@ -116,9 +116,15 @@
   .edu .deg{font-weight:600}
   .edu .ei{font-size:14px;color:var(--dim);margin-top:2px}
   .more{font-size:13.5px;color:var(--dim);margin-top:12px}
-  ul.svc{list-style:none;padding:0}
-  ul.svc li{margin:4px 0}
-  ul.svc b{color:var(--tx);font-weight:600}
+  .svc{display:grid;grid-template-columns:max-content 1fr;gap:16px 24px;margin:0}
+  .svc dt{font-weight:600}
+  .svc dd,.svc ul{margin:0;padding:0;list-style:none}
+  .svc li+li{margin-top:6px}
+  @media (max-width:620px){
+    .svc{display:block}
+    .svc dt{margin-bottom:4px}
+    .svc dd+dt{margin-top:16px}
+  }
 
   .photo1{margin:16px 0 0}
   .photo1 img{width:100%;border-radius:12px;box-shadow:var(--shadow);display:block}
@@ -319,11 +325,35 @@
 
     <section id="service">
       <h2>Talks &amp; service</h2>
-      <ul class="more svc">
-        <li><b>Posters</b> &middot; <a href="https://uncertainlp.github.io/">UncertaiNLP</a> workshop, <a href="https://2026.emnlp.org/">EMNLP</a> (2026); <a href="https://ai-scientist-workshop.github.io/">AI Scientist Summer Workshop</a>, Microsoft Research New England (2026); <a href="https://neurips.cc/Conferences/2024">NeurIPS</a> (2024); <a href="https://www.cosyne.org/past-conferences">COSYNE</a> (2020, 2022).</li>
-        <li><b>Area Chair</b> &middot; <a href="https://neurips.cc/Conferences/2026">NeurIPS</a> 2026 FLLMPT workshop.</li>
-        <li><b>Reviewer</b> &middot; <a href="https://iclr.cc/Conferences/2027">ICLR</a> (2027); <a href="https://neurips.cc/Conferences/2026">NeurIPS</a> (2026); <a href="https://uncertainlp.github.io/">UncertaiNLP</a> workshop, <a href="https://2026.emnlp.org/">EMNLP</a> (2026); <a href="https://iclr.cc/Conferences/2023">ICLR</a> workshops (2023).</li>
-      </ul>
+      <dl class="svc">
+        <dt>Oral presentation</dt>
+        <dd><a href="https://aiasciworkshop.github.io/">PRIOR: Inspectable Contribution Maps for Scientific Synthesis</a><br>
+          AIASci Workshop at AIAS+, 2026</dd>
+        <dt>Posters</dt>
+        <dd>
+          <ul>
+            <li><a href="https://ai4metascience.org/papers.html">Paperena: Reliable Science from Unreliable AI</a><br>
+              AI for Meta-Science Workshop at NeurIPS, Paris, 2026</li>
+            <li><a href="https://uncertainlp.github.io/">UncertaiNLP Workshop</a> at EMNLP, 2026</li>
+            <li><a href="https://ai-scientist-workshop.github.io/">AI Scientist Summer Workshop</a>, Microsoft Research New England, 2026</li>
+            <li><a href="https://neurips.cc/Conferences/2024">NeurIPS</a>, 2024</li>
+            <li><a href="https://www.cosyne.org/past-conferences">COSYNE</a>, 2020 and 2022</li>
+          </ul>
+        </dd>
+        <dt>Co-organiser</dt>
+        <dd><a href="https://www.agents4academia.org/">Agents4Academia Oxford–Singapore Hackathon</a>, June 2026</dd>
+        <dt>Area Chair</dt>
+        <dd>FLLMPT Workshop at <a href="https://neurips.cc/Conferences/2026">NeurIPS</a>, 2026</dd>
+        <dt>Reviewer</dt>
+        <dd>
+          <ul>
+            <li><a href="https://iclr.cc/Conferences/2027">ICLR</a>, 2027</li>
+            <li><a href="https://neurips.cc/Conferences/2026">NeurIPS</a>, 2026</li>
+            <li><a href="https://uncertainlp.github.io/">UncertaiNLP Workshop</a> at <a href="https://2026.emnlp.org/">EMNLP</a>, 2026</li>
+            <li><a href="https://iclr.cc/Conferences/2023">ICLR workshops</a>, 2023</li>
+          </ul>
+        </dd>
+      </dl>
     </section>
 
     <section id="education">
